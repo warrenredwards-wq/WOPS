@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wasted Opportunities | C&D Waste Transfer Station, Northern Beaches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#15181B;
+    --charcoal-2:#1F2327;
+    --concrete:#E7E5DE;
+    --concrete-2:#D6D3C9;
+    --steel:#3D5A70;
+    --amber:#F5A623;
+    --amber-dark:#C97F0E;
+    --ink:#15181B;
+    --paper:#F7F6F2;
+    --line: rgba(21,24,27,0.12);
+    --line-light: rgba(247,246,242,0.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-weight:600;
+    color:var(--charcoal);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .section{padding:96px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    font-weight:600;
+    margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);display:inline-block;}
+
+  /* ---- NAV ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--charcoal);
+    border-bottom:1px solid var(--line-light);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:18px;padding-bottom:18px;
+  }
+  .brand{
+    font-family:'Oswald',sans-serif;
+    color:var(--paper);
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .brand-mark{
+    width:34px;height:34px;background:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--charcoal);font-weight:700;font-family:'IBM Plex Mono',monospace;font-size:14px;
+    flex-shrink:0;
+  }
+  .navlinks{display:flex;gap:34px;align-items:center;}
+  .navlinks a{
+    color:var(--concrete);
+    font-size:13.5px;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    border-bottom:1px solid transparent;
+    padding-bottom:4px;
+    transition:border-color .15s, color .15s;
+  }
+  .navlinks a:hover{color:var(--amber);border-color:var(--amber);}
+  .nav-cta{
+    background:var(--amber);color:var(--charcoal);
+    padding:11px 20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;font-weight:600;
+    letter-spacing:0.04em;text-transform:uppercase;
+    border-radius:2px;
+  }
+  .nav-cta:hover{background:#fff;}
+
+  /* ---- HERO ---- */
+  .hero{
+    background:var(--charcoal);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 0 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(245,166,35,0.05) 0px, rgba(245,166,35,0.05) 2px, transparent 2px, transparent 26px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;
+    align-items:center;position:relative;z-index:1;
+    padding-bottom:80px;
+  }
+  .hero h1{
+    color:var(--paper);
+    font-size:clamp(38px,4.6vw,60px);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--amber);}
+  .hero p.sub{
+    font-size:18px;color:var(--concrete-2);
+    max-width:520px;margin-bottom:34px;
+    font-weight:400;
+  }
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;font-weight:600;
+    letter-spacing:0.03em;text-transform:uppercase;
+    border-radius:2px;
+    transition:transform .15s, background .15s;
+    cursor:pointer;border:none;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber);color:var(--charcoal);}
+  .btn-primary:hover{background:#fff;}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line-light);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber);}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--concrete-2);}
+  .hero-meta span{display:flex;align-items:center;gap:8px;}
+  .dot{width:6px;height:6px;background:var(--amber);border-radius:50%;flex-shrink:0;}
+
+  /* Docket signature element */
+  .docket{
+    background:var(--paper);color:var(--ink);
+    padding:26px 26px 22px;
+    border-radius:3px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    transform:rotate(1.2deg);
+    position:relative;
+  }
+  .docket::after{
+    content:"";position:absolute;top:14px;right:14px;
+    width:64px;height:64px;
+    border:3px solid var(--amber-dark);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-14deg);
+    opacity:0.9;
+  }
+  .docket-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px dashed var(--line);
+    padding-bottom:14px;margin-bottom:14px;
+  }
+  .docket-head .t{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.04em;}
+  .docket-head .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8a82;}
+  .docket-row{display:flex;justify-content:space-between;padding:9px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;border-bottom:1px solid var(--line);}
+  .docket-row span:first-child{color:#6b6b63;}
+  .docket-row span:last-child{font-weight:600;}
+  .docket-timer{
+    margin-top:16px;padding-top:16px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .docket-timer .label{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b63;font-family:'IBM Plex Mono',monospace;}
+  .docket-timer .value{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:var(--amber-dark);}
+  .docket-stamp{
+    margin-top:16px;text-align:center;
+    font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.12em;
+    color:#7a9169;border:2px solid #7a9169;
+    padding:6px;transform:rotate(-2deg);
+    text-transform:uppercase;font-weight:700;
+  }
+
+  /* ---- TRUST STRIP ---- */
+  .trust{
+    background:var(--concrete);
+    border-bottom:1px solid var(--line);
+  }
+  .trust .wrap{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:34px 32px;
+  }
+  .trust-item{
+    padding:0 20px;border-left:1px solid var(--line);
+    font-size:13.5px;color:var(--charcoal-2);
+  }
+  .trust-item:first-child{border-left:none;padding-left:0;}
+  .trust-item strong{
+    display:block;font-family:'Oswald',sans-serif;font-size:14px;
+    text-transform:uppercase;margin-bottom:4px;color:var(--charcoal);
+  }
+
+  /* ---- HOW IT WORKS ---- */
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    margin-top:50px;
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .step{
+    padding:34px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .step-num{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber-dark);font-weight:600;margin-bottom:16px;
+  }
+  .step h3{font-size:17px;margin-bottom:10px;color:var(--charcoal);}
+  .step p{font-size:14.5px;color:#54544d;}
+
+  /* ---- SECTION HEADS ---- */
+  .section-head{max-width:640px;margin-bottom:12px;}
+  .section-head h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin-bottom:18px;}
+  .section-head p{font-size:16px;color:#54544d;max-width:560px;}
+
+  /* ---- PRICING ---- */
+  .pricing{background:var(--charcoal);color:var(--paper);}
+  .pricing .section-head h2{color:var(--paper);}
+  .pricing .section-head p{color:var(--concrete-2);}
+  .price-table{
+    margin-top:44px;border:1px solid var(--line-light);
+  }
+  .price-row{
+    display:grid;grid-template-columns:2.2fr 1fr 1.6fr;
+    align-items:center;
+    padding:22px 26px;
+    border-bottom:1px solid var(--line-light);
+  }
+  .price-row:last-child{border-bottom:none;}
+  .price-row.head{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;
+    text-transform:uppercase;color:#9a9a92;padding:14px 26px;
+  }
+  .price-name{font-family:'Oswald',sans-serif;font-size:17px;letter-spacing:0.01em;color:var(--paper);}
+  .price-note{font-size:13px;color:#a8a89f;margin-top:3px;}
+  .price-val{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--amber);}
+  .price-unit{font-size:12px;color:#a8a89f;}
+  .price-flag{
+    grid-column:1/-1;
+    margin-top:26px;padding:16px 20px;
+    background:rgba(245,166,35,0.08);
+    border:1px solid rgba(245,166,35,0.35);
+    font-size:13.5px;color:var(--concrete-2);
+    display:flex;gap:12px;
+  }
+  .price-flag .mark{color:var(--amber);font-weight:700;font-family:'IBM Plex Mono',monospace;flex-shrink:0;}
+  .not-accepted{margin-top:34px;}
+  .not-accepted h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#a8a89f;margin-bottom:14px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{
+    border:1px solid var(--line-light);padding:7px 13px;border-radius:2px;
+    font-size:12.5px;color:var(--concrete-2);
+  }
+
+  /* ---- SERVICE AREA ---- */
+  .area{background:var(--concrete);}
+  .area-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:40px;}
+  .suburb-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .suburb-list span{
+    background:var(--paper);border:1px solid var(--line);
+    padding:8px 14px;font-size:13px;border-radius:2px;color:var(--charcoal-2);
+  }
+  .route-card{
+    background:var(--charcoal);color:var(--paper);
+    padding:32px;border-radius:2px;
+  }
+  .route-card .eyebrow{color:var(--amber);}
+  .route-card p{font-size:15px;color:var(--concrete-2);margin-bottom:18px;}
+  .route-line{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line-light);}
+  .route-line:last-child{border:none;}
+
+  /* ---- ABOUT ---- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:40px;}
+  .about-copy p{font-size:16px;color:#3a3a35;margin-bottom:18px;max-width:520px;}
+  .cred-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .cred{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .cred span:first-child{color:#6b6b63;}
+  .cred span:last-child{font-weight:600;font-family:'IBM Plex Mono',monospace;}
+
+  /* ---- FACILITY / SITE FEATURES (replaces generic "portfolio") ---- */
+  .facility{background:var(--paper);}
+  .fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;background:var(--line);}
+  .fac-card{background:var(--paper);padding:34px 30px;}
+  .fac-card .icon{
+    width:44px;height:44px;background:var(--charcoal);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;
+    margin-bottom:20px;
+  }
+  .fac-card h3{font-size:16.5px;margin-bottom:10px;}
+  .fac-card p{font-size:14px;color:#54544d;}
+  .fac-note{
+    margin-top:28px;font-size:13px;color:#8a8a80;
+    border-left:2px solid var(--amber);padding-left:14px;
+  }
+
+  /* ---- CONTACT / HOURS ---- */
+  .contact{background:var(--charcoal);color:var(--paper);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:44px;}
+  .info-block{margin-bottom:30px;}
+  .info-block .eyebrow{color:var(--amber);}
+  .info-line{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-light);font-size:15px;}
+  .info-line span:first-child{color:#a8a89f;}
+  .info-line span:last-child{font-weight:500;text-align:right;}
+  .hours-row{display:flex;justify-content:space-between;padding:10px 0;font-family:'IBM Plex Mono',monospace;font-size:13.5px;border-bottom:1px solid var(--line-light);}
+  .contact-cta{
+    background:var(--charcoal-2);padding:34px;border:1px solid var(--line-light);
+  }
+  .contact-cta h3{color:var(--paper);font-size:19px;margin-bottom:14px;}
+  .contact-cta p{color:var(--concrete-2);font-size:14.5px;margin-bottom:22px;}
+
+  footer{background:var(--charcoal-2);color:#9a9a92;padding:30px 0;font-size:12.5px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .trust .wrap{grid-template-columns:1fr 1fr;gap:20px;}
+    .trust-item{border-left:none;padding-left:0;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .price-row{grid-template-columns:1fr;gap:6px;}
+    .area-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .fac-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="brand-mark">WO</span>Wasted Opportunities</div>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#area">Service area</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get directions</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Northern Beaches C&D transfer station</div>
+      <h1>In the gate.<br>Tipped.<br><span class="accent">Back on the road.</span></h1>
+      <p class="sub">A working tip site built for tradies, not a scenic detour. Concrete hardstand, no queues, no bog, no wasted half-hour off the tools.</p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">See today's pricing</a>
+        <a href="#area" class="btn btn-ghost">Get directions</a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="dot"></i>50 Meatworks Avenue, Oxford Falls NSW 2100</span>
+        <span><i class="dot"></i>Mon–Fri 6am–5pm · Sat 8am–12pm</span>
+        <span><i class="dot"></i>NSW EPA Licence 4584</span>
+      </div>
+    </div>
+    <div class="docket">
+      <div class="docket-head">
+        <span class="t">Weighbridge docket</span>
+        <span class="n">No. 004521</span>
+      </div>
+      <div class="docket-row"><span>Vehicle in</span><span>7:42 AM</span></div>
+      <div class="docket-row"><span>Load type</span><span>C&amp;D waste</span></div>
+      <div class="docket-row"><span>Bay directed</span><span>Bay 3</span></div>
+      <div class="docket-row"><span>Vehicle out</span><span>7:56 AM</span></div>
+      <div class="docket-timer">
+        <span class="label">Time on site</span>
+        <span class="value">14 min</span>
+      </div>
+      <div class="docket-stamp">Back on the tools</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-item"><strong>Concrete hardstand</strong>No mud, no bog, no tyre damage — the whole site is hard-paved.</div>
+    <div class="trust-item"><strong>Indoor storage</strong>Waste kept dry and separated for cleaner, more efficient disposal.</div>
+    <div class="trust-item"><strong>NSW EPA licensed</strong>Licence 4584 — compliant disposal and recycling.</div>
+    <div class="trust-item"><strong>Family owned</strong>Reopened Feb 2024, formerly A E Biggs &amp; Manly Warringah Recycling.</div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The process</div>
+      <h2>Four steps. No detours.</h2>
+      <p>Every part of the yard is built around one job: get you weighed, tipped and gone before you've had time to check your phone.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Drive straight in</h3>
+        <p>Concrete access from the moment you turn off the road — no queuing on a verge, no gravel to get stuck in.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Weigh and get directed</h3>
+        <p>Cross the weighbridge, get pointed to your bay. No guesswork about where your load goes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Tip in your bay</h3>
+        <p>Designated bays keep C&amp;D, clean fill, concrete and metal separated — faster for you, better for recycling.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Weigh out, pay, go</h3>
+        <p>Second weigh confirms your tonnage, settle up, and you're back on the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Rates</div>
+      <h2>What it costs to tip here</h2>
+      <p>Straight per-tonne pricing, no games. All rates plus GST, minimum charge applies to all rateable tipping.</p>
+    </div>
+    <div class="price-table">
+      <div class="price-row head">
+        <span>Waste stream</span><span>Rate</span><span>Notes</span>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Construction &amp; demolition waste</div>
+        </div>
+        <div><span class="price-val">$450</span> <span class="price-unit">/tonne</span></div>
+        <div class="price-note">+ GST · minimum charge applies</div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Certified clean soil / fill</div>
+        </div>
+        <div><span class="price-val">$190</span> <span class="price-unit">/tonne</span></div>
+        <div class="price-note">+ GST · EPA certificate must be supplied</div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-name">Metal &amp; steel</div>
+        </div>
+        <div><span class="price-val">$200</span> <span class="price-unit">/tonne</span></div>
+        <div class="price-note">+ GST · minimum charge applies</div>
+      </div>
+      <div class="price-flag">
+        <span class="mark">⚠</span>
+        <span>These figures are pulled from the current homepage price list. A separate page on the existing site shows different numbers with an older date on it — that conflict needs to be resolved and this table confirmed against your actual current price board before this page goes live.</span>
+      </div>
+    </div>
+    <div class="not-accepted">
+      <h4>Not accepted on site</h4>
+      <div class="chip-row">
+        <span class="chip">Asbestos / fibro</span>
+        <span class="chip">Insulation</span>
+        <span class="chip">Polystyrene</span>
+        <span class="chip">Green waste</span>
+        <span class="chip">Mattresses</span>
+        <span class="chip">Paint tins</span>
+        <span class="chip">Chemicals / liquid waste</span>
+        <span class="chip">Gas cylinders</span>
+        <span class="chip">Food waste</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section area" id="area">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Location</div>
+      <h2>Centrally placed for the whole Northern Beaches</h2>
+      <p>One site, easy main-road access, whichever end of the peninsula you're working.</p>
+    </div>
+    <div class="area-grid">
+      <div>
+        <p style="font-size:15px;color:#3a3a35;max-width:480px;">Oxford Falls sits centrally enough that you're not burning half your morning driving to a tip. Easy access via Forestway and Warringah Road from the northern suburbs, and a straight run up the coast from Mosman to Palm Beach.</p>
+        <div class="suburb-list">
+          <span>Mosman</span><span>Manly</span><span>Dee Why</span><span>Brookvale</span>
+          <span>Frenchs Forest</span><span>Belrose</span><span>Terrey Hills</span>
+          <span>Mona Vale</span><span>Newport</span><span>Palm Beach</span>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="eyebrow">Getting here</div>
+        <div class="route-line"><span>Address</span><span>50 Meatworks Avenue, Oxford Falls NSW 2100</span></div>
+        <div class="route-line"><span>From the north</span><span>Via Forestway or Warringah Road</span></div>
+        <div class="route-line"><span>From the coast</span><span>Mosman to Palm Beach, main road access</span></div>
+        <div class="route-line"><span>On site</span><span>Full concrete hardstand throughout</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section facility">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The yard</div>
+      <h2>What you're actually driving into</h2>
+      <p>No stock photos, just what's built here and why it changes how fast you're in and out.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-card">
+        <div class="icon">01</div>
+        <h3>Concrete hardstand</h3>
+        <p>The whole site is hard-paved — your vehicle won't get bogged in mud or risk a tyre puncture, whatever the weather's done that week.</p>
+      </div>
+      <div class="fac-card">
+        <div class="icon">02</div>
+        <h3>Indoor storage</h3>
+        <p>Waste is kept dry and separated indoors, which keeps disposal efficient and the site running cleanly stream by stream.</p>
+      </div>
+      <div class="fac-card">
+        <div class="icon">03</div>
+        <h3>Weighbridge in, weighbridge out</h3>
+        <p>Straightforward in-and-out weighing so your tonnage — and your bill — is never a guess.</p>
+      </div>
+    </div>
+    <div class="fac-note">This section replaces a "project portfolio" — a transfer station doesn't have past client jobs to showcase, so we're showing the actual site instead. Real photography of the hardstand, bays and weighbridge should go in here before launch.</div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About the yard</div>
+      <h2>Previously A E Biggs &amp; Manly Warringah Recycling</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>The Waste Transfer Station in Oxford Falls reopened in February 2024 under new ownership, family run, with the same job it's always had: give Northern Beaches tradies and locals somewhere fast and legitimate to tip C&amp;D waste, clean fill and metal.</p>
+        <p>The site was rebuilt around speed and compliance — concrete hardstand instead of gravel, indoor storage instead of open stockpiles, and a weighbridge process that doesn't leave you standing around. It's a licensed facility, not an informal dump, which matters if you need paperwork for a job.</p>
+      </div>
+      <div class="cred-list">
+        <div class="cred"><span>Trading as</span><span>Wasted Opportunities</span></div>
+        <div class="cred"><span>Previously</span><span>A E Biggs / Manly Warringah Recycling</span></div>
+        <div class="cred"><span>Reopened</span><span>February 2024</span></div>
+        <div class="cred"><span>NSW EPA Licence</span><span>4584</span></div>
+        <div class="cred"><span>ABN</span><span>To be confirmed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Visit or call</div>
+      <h2 style="color:var(--paper);">Come and tip today</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-block">
+          <div class="eyebrow">Contact</div>
+          <div class="info-line"><span>Address</span><span>50 Meatworks Avenue, Oxford Falls NSW 2100</span></div>
+          <div class="info-line"><span>Phone</span><span>0437 725 771</span></div>
+          <div class="info-line"><span>Email</span><span>info@wastedopportunities.com.au</span></div>
+        </div>
+        <div class="info-block">
+          <div class="eyebrow">Opening hours</div>
+          <div class="hours-row"><span>Monday – Friday</span><span>6:00am – 5:00pm</span></div>
+          <div class="hours-row"><span>Saturday</span><span>8:00am – 12:00pm</span></div>
+          <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <h3>Heading over now?</h3>
+        <p>You don't need to book. Drive in during opening hours, weigh in, tip, weigh out. If you've got a mixed load, check the not-accepted list above first so you're not sent away to reload.</p>
+        <a class="btn btn-primary" href="tel:0437725771">Call 0437 725 771</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wasted Opportunities · Oxford Falls NSW · NSW EPA Licence 4584</span>
+    <span>Previously A E Biggs &amp; Manly Warringah Recycling</span>
+  </div>
+</footer>
+
+</body>
+</html>
